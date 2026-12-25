@@ -9,6 +9,6 @@ src/data/personal.ts
 .wrangler
 .dev.vars*
 
-# old health records: never share
+# never share
 private
 .env*
