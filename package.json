@@ -1,0 +1,49 @@
+{
+  "name": "hermoon",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:phone": "tsc --noEmit && vite build --mode phone",
+    "preview": "vite preview",
+    "start": "node server/setup.ts && vite build && node server/index.ts",
+    "host": "npm run build && wrangler deploy --secrets-file .env.local && cd pages && wrangler pages deploy --branch main --commit-dirty=true",
+    "database": "node server/setup.ts --change",
+    "lutea:check": "node training/check.ts",
+    "lutea:trial": "node server/trial.ts",
+    "lutea:key": "node server/key.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/gilda-display": "^5.3.1",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "mongodb": "^7.10.1",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "recharts": "^3.11.3",
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

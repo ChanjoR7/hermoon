@@ -1,0 +1,14 @@
+node_modules
+dist
+*.local
+fleur-backup-*.json
+
+dist-phone
+src/data/personal.ts
+
+.wrangler
+.dev.vars*
+
+# old health records: never share
+private
+.env*

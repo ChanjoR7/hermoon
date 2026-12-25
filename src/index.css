@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+@import '@fontsource/gilda-display/400.css';
+@import '@fontsource-variable/figtree';
+
+/* Every colour comes from the camellia photo, recoloured to orchid: petals, leaf and wall. */
+:root {
+  color-scheme: light;
+  --bg: #faf5ef; --surface: #fffcf8; --tint: #f2e1f4; --tint-2: #eee5ea; --accent: #9040a8; --accent-text: #7a3090; --on-accent: #fff;
+  --second: #0b8c78; --third: #c4661f; --head: calc(3.5rem + max(.75rem, env(safe-area-inset-top))); --nav: calc(5rem + max(.5rem, env(safe-area-inset-bottom)));
+  --leaf: #6a9a45; --heart: #bb80d2; --moon: #dcb9e8; --ink: #281a33; --soft: #54455f; --line: #e5d9de; --edge: #b9a8c0;
+  --clear: rgb(253 251 255 / .52); --clear-bar: rgb(253 251 255 / .56); --clear-card: rgb(196 160 214 / .24);
+  --edges: inset 1.5px 1.5px 1px -.5px rgb(255 255 255 / .95), inset -1.5px -1.5px 1px -.5px rgb(255 255 255 / .75), inset 0 0 0 .5px rgb(74 40 92 / .2), inset 0 -5px 8px -5px rgb(74 40 92 / .22);
+  --lift: 0 4px 12px -4px rgb(40 20 55 / .3); --jelly: linear(0, .5 12%, 1.12 28%, 1.18 36%, .95 56%, .97 64%, 1.015 80%, 1);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #16111d; --surface: #201a29; --tint: #3a2545; --tint-2: #2e2639; --accent: #c17ad6; --accent-text: #dcb0ec; --on-accent: #220d2b;
+  --second: #239f8b; --third: #d07a35; --leaf: #7ba653; --heart: #9a55b2; --moon: #54396a; --ink: #f3eef8; --soft: #b5a8c2; --line: #362c43; --edge: #6a5a7b;
+  --clear: rgb(40 30 52 / .42); --clear-bar: rgb(32 24 42 / .55); --clear-card: rgb(200 165 220 / .13);
+  --edges: inset 1.5px 1.5px 1px -.5px rgb(255 255 255 / .5), inset -1.5px -1.5px 1px -.5px rgb(255 255 255 / .28), inset 0 0 0 .5px rgb(255 255 255 / .14), inset 0 -5px 8px -5px rgb(0 0 0 / .4);
+  --lift: 0 4px 12px -4px rgb(0 0 0 / .5);
+}
+@theme inline {
+  --font-display: 'Gilda Display', Georgia, serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-tint: var(--tint); --color-tint2: var(--tint-2);
+  --color-accent: var(--accent); --color-accent-text: var(--accent-text); --color-on-accent: var(--on-accent);
+  --color-second: var(--second); --color-ink: var(--ink); --color-soft: var(--soft); --color-line: var(--line); --color-edge: var(--edge);
+  --color-alarm: #a32234;
+}
+@layer base {
+  html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); line-height: 1.5; min-height: 100dvh; transition: color .35s; }
+  /* Built for a phone. On anything wider it stays a phone-width column. */
+  #root { position: relative; isolation: isolate; max-width: 30rem; min-height: 100dvh; margin-inline: auto; overflow-x: clip; }
+  body:has(dialog[open]) { overflow: hidden; }
+  button, a, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2.5px solid var(--second); outline-offset: 3px; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+}
+@layer components {
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; }
+  .input { width: 100%; min-height: 2.9rem; border-radius: .75rem; border: 1px solid var(--edge); background: var(--surface); padding: .6rem .9rem; font-size: 1rem; color: var(--ink); min-width: 0; -webkit-appearance: none; appearance: none; }
+  .input::placeholder { color: var(--soft); }
+  /* Everything tappable is a piece of clear glass: see-through, lit along two opposite edges, and it squashes like a drop when pressed. */
+  .key, .glass { --blur: 1.5px; -webkit-backdrop-filter: blur(var(--blur)) saturate(1.5); backdrop-filter: var(--lens,) blur(var(--blur)) saturate(1.5); }
+  .key { --fill: var(--clear); position: relative; background: var(--fill); color: var(--ink); box-shadow: var(--edges), var(--lift); transition: transform .45s var(--jelly), background-color .25s, color .2s; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .key:active { transform: scale(1.05, .93); transition-duration: .12s, .25s, .2s; }
+  .key-main, .key-on { --fill: color-mix(in srgb, var(--accent) 66%, transparent); color: var(--on-accent); }
+  .key-on { --fill: color-mix(in srgb, var(--accent) 90%, transparent); }
+  /* On a card or pop-up there is no picture right behind, so the glass is tinted and skips the costly blur. */
+  :is(.sheet, dialog, .glass) .key { --fill: var(--clear-card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :is(.sheet, dialog, .glass) :is(.key-main, .key-on) { --fill: color-mix(in srgb, var(--accent) 94%, transparent); }
+  /* The tab bar steps aside while the keyboard is open. */
+  body:has(:is(input:not([type='date'], [type='time'], [type='file'], [type='checkbox'], [type='range']), textarea):focus) .tabbar { visibility: hidden; }
+  /* Words sit on frosted paper: mostly solid, so they stay easy to read, with the photograph's colour coming through. */
+  .sheet { position: relative; isolation: isolate; border-radius: 2.25rem 2.25rem 0 0; padding: 1.5rem 1.25rem; min-height: calc(100dvh - 7.5rem); }
+  .sheet.sheet-small { border-radius: 1.75rem; padding: .75rem; min-height: 0; }
+  /* On the page, sections are parted by a line and space. No boxes inside boxes. */
+  .sheet .card { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1.25rem 0 .25rem !important; }
+  .sheet > div > .card:first-child, .sheet .card.bare { border-top: 0; padding-top: 0; }
+  /* The frost is its own layer, because blur on the card itself would blind the glass inside it. */
+  .sheet::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--bg) 93%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.7); backdrop-filter: blur(24px) saturate(1.7); box-shadow: var(--edges); }
+  .topbar, .tabbar { transition: opacity .5s, translate .6s cubic-bezier(.2,.9,.3,1.1); }
+  [data-opening] .topbar { opacity: 0; translate: 0 -2rem; pointer-events: none; }
+  [data-opening] .tabbar { opacity: 0; translate: 0 6rem; pointer-events: none; }
+  .bud { transform-origin: 65.7% 65.7%; animation: breathe 5s ease-in-out infinite; }
+  .tear { animation: tear 2.4s ease-in infinite; }
+  .blossom .petals { transition: transform .9s var(--jelly); }
+  .blossom-on .petals { transform: rotate(180deg) scale(1.06); }
+  .logo-intro .logo-pen { transform-box: fill-box; transform-origin: left; animation: pen .8s .1s cubic-bezier(.5,.1,.3,1) both; }
+  .logo-intro .logo-bit { transform-box: fill-box; transform-origin: 50% 100%; animation: pop .55s var(--jelly) both; }
+  .blink { animation: blink 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+  /* The tab bar is one long piece of glass with a single drop that slides to the open page. */
+  .glass { --blur: 4px; background: var(--clear-bar); box-shadow: var(--edges), var(--lift); }
+  .savebar { --blur: 14px; background: color-mix(in srgb, var(--surface) 90%, transparent); }
+  .drop { color: var(--ink); transition: transform .45s var(--jelly), color .2s; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .drop:active { transform: scale(1.09, .92); transition-duration: .12s, .2s; }
+  .drop-on { color: var(--on-accent); }
+  .drop-lens { background: color-mix(in srgb, var(--accent) 92%, transparent); box-shadow: var(--edges); }
+  .skeleton { background: var(--tint-2); border-radius: 1rem; animation: pulse 1.3s ease-in-out infinite alternate; }
+}
+/* The login page is always night, whatever the theme. Its fields are a single line to write on. */
+html:has(.night) { background: #0e0a18; }
+.night {
+  color-scheme: dark; color: var(--ink);
+  --bg: #16111d; --surface: rgb(255 255 255 / .08); --accent: #c98add; --accent-text: #ecc9f7; --on-accent: #220d2b; --moon: #f3e6f8;
+  --second: #8fe0cf; --ink: #fbf8fd; --soft: #d3c8dd; --line: rgb(255 255 255 / .2); --edge: rgb(255 255 255 / .45);
+  --clear: rgb(255 255 255 / .1); --clear-bar: rgb(255 255 255 / .1); --clear-card: rgb(255 255 255 / .12);
+  --edges: inset 1.5px 1.5px 1px -.5px rgb(255 255 255 / .6), inset -1.5px -1.5px 1px -.5px rgb(255 255 255 / .35), inset 0 0 0 .5px rgb(255 255 255 / .18), inset 0 -5px 8px -5px rgb(0 0 0 / .3); --lift: 0 4px 12px -4px rgb(0 0 0 / .4);
+}
+.night .input { border: 0; border-bottom: 1.5px solid var(--edge); border-radius: 0; background: none; padding: .2rem 0 .45rem; min-height: 2.75rem; font-size: 1.25rem; transition: border-color .25s; }
+.night .input:focus { outline: none; border-color: #fff; box-shadow: 0 1px 0 #fff; }
+.night .input:-webkit-autofill { -webkit-text-fill-color: #fff; transition: background-color 99999s; }
+/* Log in or sign up: one bar, with the chosen side solid and the other one only a word. */
+.night [role='group'] { padding: .25rem; border-radius: 99px; background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
+.night [role='group'] .key { flex: 1 1 0; --fill: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; font-size: 1.0625rem; color: rgb(255 255 255 / .78); }
+.night [role='group'] .key::before, .night [role='group'] .key::after { display: none; }
+.night [role='group'] .drop-lens { background: #f4eef8; box-shadow: none; }
+.night [aria-pressed='true'] { color: #fff; }
+.night [role='group'] .key[aria-pressed='true'] { color: #281a33; }
+.night .key-main { --fill: #f4eef8; color: #281a33; }
+@keyframes pulse { to { opacity: .45; } }
+/* The photographs behind Calendar and Settings are dark at the top, day and night. */
+.logo-white { --ink: #fff; --accent: #fff; --moon: #ffffff80; }
+/* Once the garden is there, its neck takes the stem's place. */
+.settled .stem { opacity: 0; transition: opacity .7s .3s; }
+/* The garden spreads out from the open flower: neck and tubes first, ovaries last. */
+@property --grow { syntax: '<percentage>'; inherits: false; initial-value: 80%; }
+.garden-grow { mask-image: radial-gradient(circle at 50% 43.75%, #000 calc(var(--grow) - 9%), transparent var(--grow)); animation: grow 1.5s .15s cubic-bezier(.3,.1,.25,1) both, garden-pop 1.5s .15s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes grow { from { --grow: 8%; } to { --grow: 80%; } }
+@keyframes garden-pop { from { scale: .8; } }
+@keyframes pop { from { transform: scale(0); } }
+.talk { animation: talk .34s ease-in-out 6 alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes talk { to { transform: scaleY(1.7) scaleX(.86); } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes tear { 0% { transform: translateY(-3px); opacity: 0; } 20%, 60% { opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+@keyframes fall { from { transform: translate(0, -2rem) rotate(0); opacity: 0; } 15%, 75% { opacity: var(--o, 1); } to { transform: translate(var(--dx, 0), 19rem) rotate(var(--spin, 0deg)); opacity: 0; } }
+@keyframes breathe { 50% { transform: rotate(.7deg) scale(1.008); } }
+@keyframes wave { to { transform: translateX(-60px); } }
+dialog::backdrop { background: rgb(10 14 11 / .55); }
+dialog[open] { animation: rise .32s cubic-bezier(.2,.85,.3,1); }
+/* The guide covers the whole screen, and only its card and the lit button can be used. */
+dialog.tour { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; animation: tour .35s both; }
+dialog.tour::backdrop { background: none; }
+@keyframes tour { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(100%); } }
+/* Her leaf moves a little, as if there were a breeze. */
+.leaf-sway { transform-origin: 100% 0; animation: leaf 3.4s 1.2s ease-in-out infinite alternate; }
+/* On short phones she is smaller, so her stalk is too, and it stays off her face. */
+@media (max-height: 740px) { :root { --sprig: .62; } }
+@media (max-height: 620px) { :root { --sprig: .4; } }
+@keyframes leaf { to { transform: rotate(var(--tip, 1.5deg)); } }
+/* Lutéa's talk fills the screen. What's behind melts away, and she floats forward. */
+dialog.stage { position: fixed; inset: 0; width: min(100%, 30rem); height: 100dvh; max-width: none; max-height: none; margin: 0 auto; padding: 0; border: 0; overflow: hidden; color: var(--ink); background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); }
+dialog.stage[open] { animation: melt .7s both; }
+dialog.stage::backdrop { background: none; }
+@keyframes melt { from { opacity: 0; } }
+.afloat { animation: afloat 4.2s ease-in-out infinite alternate; }
+@keyframes afloat { from { transform: translateY(5px) rotate(-.8deg); } to { transform: translateY(-7px) rotate(.8deg); } }
+.adrift { animation: adrift 2.9s ease-in-out infinite alternate; }
+@keyframes adrift { from { transform: translateY(-2.5px); } to { transform: translateY(3px); } }
+.thinking { animation: think .9s ease-in-out infinite; }
+@keyframes think { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -5px; } }
+/* With a PIN on, the app switcher shows a blank page instead of the records. */
+html[data-away] body { visibility: hidden; }
+/* Each part of a page arrives just after the one above it. */
+.sheet:not(.sheet-small) > div > :not(dialog), .sheet:not(.sheet-small) > :is(section, header), dialog[open]:not(.tour, .stage) > div > :not(:first-child) { animation: arrive .6s cubic-bezier(.2,.85,.25,1) backwards; }
+.sheet > * > :nth-child(2), .sheet > section:nth-of-type(1), dialog > div > :nth-child(2) { animation-delay: .07s !important; }
+.sheet > * > :nth-child(3), .sheet > section:nth-of-type(2), dialog > div > :nth-child(3) { animation-delay: .14s !important; }
+.sheet > * > :nth-child(4), .sheet > section:nth-of-type(3) { animation-delay: .21s !important; }
+.sheet > * > :nth-child(n + 5), .sheet > section:nth-of-type(n + 4) { animation-delay: .28s !important; }
+@keyframes arrive { from { opacity: 0; translate: 0 1.6rem; } }
+/* Calendar ribbons are drawn from left to right, day by day. */
+.ribbon { transform-origin: left; animation: ribbon .3s ease-out backwards; }
+@keyframes ribbon { from { transform: scaleX(0); } }
+.sprout { animation: pop .6s var(--jelly) backwards; }
+.sprout:nth-child(3n + 2) { animation-delay: .12s; } .sprout:nth-child(3n) { animation-delay: .24s; }
+/* The tab just opened gives a small hop. */
+.drop-on svg { animation: hop .55s cubic-bezier(.3,.7,.3,1); }
+@keyframes hop { 35% { transform: translateY(-5px) rotate(-8deg) scale(1.12); } 70% { transform: translateY(1px) rotate(4deg) scale(.96); } }
+/* Rows further down rise into place as they're scrolled to. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .reveal, .month > ol > li, .month > ul > li { animation: arrive linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; } } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+/* At night the same photographs, after dusk. */
+.scene img { transition: filter .5s; }
+[data-theme='dark'] .scene img { filter: brightness(.36) saturate(.85); }
+/* For anyone who has asked their device for less see-through. */
+@media (prefers-reduced-transparency: reduce) { .key, .glass, :is(.sheet, dialog) .key, .savebar { --fill: var(--surface); background: var(--fill, var(--surface)); -webkit-backdrop-filter: none; backdrop-filter: none; } .key.key-main, .key.key-on { --fill: var(--accent); } .sheet::before { background: var(--bg); } }
+
+@keyframes pen { from { transform: scaleX(0); } }
+
+/* The microphone while it listens. */
+.listening { animation: listening 1.4s ease-in-out infinite; }
+@keyframes listening { 50% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .listening { animation: none; } }

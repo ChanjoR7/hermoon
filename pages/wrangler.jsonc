@@ -1,0 +1,7 @@
+{
+  // The site itself, at https://hermoon.pages.dev. Its /api goes to the server, which is ../wrangler.jsonc.
+  "name": "hermoon",
+  "pages_build_output_dir": "../dist",
+  "compatibility_date": "2026-12-01",
+  "services": [{ "binding": "SERVER", "service": "hermoon" }]
+}
